@@ -1,0 +1,48 @@
+# Cursor Rules
+
+<!-- Derived from AGENTIC-CODING-PRINCIPLES.md — update source first, then propagate -->
+<!-- AGENTIC CODING RULES — append to existing .cursorrules if you have one -->
+
+## Safety
+
+NEVER run without asking the human:
+- Broad recursive deletes (`rm -rf /`, `rm -rf ~`)
+- Remote scripts piped to shell (`curl | bash`)
+- `git push --force` to main/master, `git commit --no-verify`, `git reset --hard`
+- Deploy commands (wrangler, vercel, netlify, fly, railway)
+- `sudo`, `chmod 777`, `docker --privileged`
+- Exposing `.env`, credentials, or secrets
+
+STOP and ask if a task seems to require any of these.
+
+## Workflow
+
+1. **Clarify** — ask if requirements are unclear
+2. **Plan** — state changes, files, verification approach
+3. **Implement** — test first, one file at a time, escalate after 3 failures
+4. **Verify** — run lint, types, tests, build for detected ecosystem
+5. **Reflect** — self-review diff, fix issues
+6. **Package** — atomic commit, feature branch, PR, ask before merge
+
+## Quality Gates
+
+Detect ecosystem, run checks fast-to-slow:
+- **Node** (`package.json`): lint → tsc → test → build
+- **Python** (`pyproject.toml`): ruff → pyright/mypy → pytest → build
+- **Rust** (`Cargo.toml`): fmt → clippy → test → build
+- **Go** (`go.mod`): golangci-lint → vet → test → build
+
+Always run `gitleaks detect` before commit.
+
+## Git
+
+- Feature branch + PR (never push to main directly)
+- Ask before pushing
+- No `--no-verify` — fix the issue
+- No direct deploys
+
+<!-- END AGENTIC CODING RULES -->
+
+## Dev Commands
+
+<!-- Project-specific commands here -->
