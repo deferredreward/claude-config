@@ -20,7 +20,10 @@ else
 fi
 
 # 1. Block git commit --no-verify
-if echo "$COMMAND" | grep -qE 'git\s+commit' && echo "$COMMAND" | grep -q '\-\-no-verify'; then
+# Strip out -m "..." message content to avoid false positives on commit messages
+# that mention --no-verify as documentation text
+COMMAND_NO_MSG=$(echo "$COMMAND" | sed -E 's/-m\s+"[^"]*"//g; s/-m\s+'\''[^'\'']*'\''//g; s/-m\s+\$\([^)]*\)//g')
+if echo "$COMMAND_NO_MSG" | grep -qE 'git\s+commit' && echo "$COMMAND_NO_MSG" | grep -q '\-\-no-verify'; then
   echo "BLOCKED: Do not bypass pre-commit hooks with --no-verify." >&2
   echo "Commit normally and fix any pre-commit errors." >&2
   exit 2
