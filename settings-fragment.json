@@ -1,0 +1,17 @@
+{
+  "_comment": "Merge these into your ~/.claude/settings.json — do NOT replace the whole file",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/block-dangerous-commands.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
